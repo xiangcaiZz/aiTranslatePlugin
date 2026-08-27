@@ -2,14 +2,46 @@
 
 Chrome/Edge 浏览器插件：手动触发，AI 翻译网页正文，可一键切换原文/译文。
 
-## 开发
+## 功能
 
-- `npm test`：单元测试
-- `npx playwright test`：端到端测试（需先 `npm i -D @playwright/test` 与 `npx playwright install chromium`）
+- 设置页配置 OpenAI 兼容接口（API 地址、API Key、模型名、目标语言），支持"测试连接"
+- 任意网页右下角浮动按钮：翻译此页 / 还原原文 / 重试失败段落
+- 只翻译正文主体（提取失败降级整页），代码块、隐藏文本、`translate="no"` 不翻译，图片说明参与翻译
+- 文本节点粒度写回，不破坏页面结构；翻译结果会话级缓存，刷新后不重复调用接口
+- 后台并发上限 3、单请求 2000 token 分块、429/5xx/网络错误自动退避重试、超时 60s
 
-## 加载扩展
+## 安装
 
 1. 打开 `chrome://extensions`（Edge 为 `edge://extensions`）
-2. 开启"开发者模式"
-3. 点击"加载已解压的扩展程序"，选择本项目目录
-4. 在扩展设置页配置 API 地址、Key、模型
+2. 开启"开发者模式"，点击"加载已解压的扩展程序"，选择本项目目录
+3. 点击扩展图标 →"打开设置"，填入：
+   - API 地址（如 `https://api.openai.com/v1`，DeepSeek/通义/Kimi 等兼容接口均可）
+   - API Key（仅存本机浏览器）
+   - 模型名称（可从下拉选择或手填）
+   - 目标语言（默认简体中文）
+4. 点"测试连接"验证，然后"保存"
+
+## 使用
+
+进入任意网页，点击右下角浮动按钮：
+
+- 第一次点击：翻译正文
+- 翻译完成后点击：还原原文；再点击：恢复译文
+- 部分段落失败时按钮变为"重试失败段落"
+
+## 开发
+
+```bash
+npm test                 # 单元测试（Node 内置 test runner，零依赖）
+npx playwright test      # 端到端测试（需本机安装 Edge；启动本地 mock 模型服务）
+```
+
+E2E 说明：Playwright 自带 Chromium 在部分 Windows 机器上因 VC++ 运行库问题无法启动，正式版 Chrome 已移除命令行侧载扩展的开关，因此测试使用已安装的 Edge（Chromium 内核）。
+
+## 目录
+
+- `src/background/` 后台服务：消息路由、翻译编排、缓存、限流重试
+- `src/content/` 页面脚本：正文提取、文本节点写回、切换、防重绘
+- `src/options/`、`src/popup/` 设置页与弹窗
+- `src/shared/` 纯逻辑模块（可单测）
+- `tests/` 单元与端到端测试

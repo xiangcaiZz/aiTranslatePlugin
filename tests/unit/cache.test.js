@@ -15,6 +15,26 @@ function fakeStorage() {
   };
 }
 
+function racyStorage() {
+  const data = {};
+  let arrived = 0;
+  let open;
+  const gate = new Promise((r) => (open = r));
+  setTimeout(open, 500);
+  return {
+    async get(key) {
+      arrived++;
+      if (arrived === 3) open();
+      await gate;
+      const result = {};
+      if (typeof key === 'string') result[key] = data[key];
+      else for (const k of Object.keys(key)) result[k] = data[k] ?? key[k];
+      return result;
+    },
+    async set(obj) { Object.assign(data, obj); }
+  };
+}
+
 test('hashText 输出 64 位十六进制', async () => {
   const h = await hashText('你好');
   assert.match(h, /^[0-9a-f]{64}$/);
@@ -37,3 +57,16 @@ test('超过配额淘汰最旧条目', async () => {
   assert.equal(await cache.get('u', 't1'), null);
   assert.equal(await cache.get('u', 't3'), 'x3');
 });
+
+test('并发 set 不丢失条目', async () => {
+  const cache = createTranslationCache(racyStorage(), 100);
+  await Promise.all([
+    cache.set('u', 't1', 'x1'),
+    cache.set('u', 't2', 'x2'),
+    cache.set('u', 't3', 'x3')
+  ]);
+  assert.equal(await cache.get('u', 't1'), 'x1');
+  assert.equal(await cache.get('u', 't2'), 'x2');
+  assert.equal(await cache.get('u', 't3'), 'x3');
+});
+

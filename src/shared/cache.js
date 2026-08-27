@@ -8,6 +8,7 @@ export async function hashText(text) {
 
 export function createTranslationCache(storageLike, quota) {
   const keyOf = (url, hash) => `${url}|${hash}`;
+  let writeChain = Promise.resolve();
 
   async function read() {
     const obj = await storageLike.get({ [STORAGE_KEYS.CACHE]: {} });
@@ -26,18 +27,24 @@ export function createTranslationCache(storageLike, quota) {
       const state = await read();
       return state.cache[keyOf(url, hash)] ?? null;
     },
-    async set(url, text, translation) {
-      const hash = await hashText(text);
-      const state = await read();
-      const key = keyOf(url, hash);
-      state.cache[key] = translation;
-      state.order = state.order.filter((k) => k !== key);
-      state.order.push(key);
-      while (state.order.length > quota) {
-        const oldest = state.order.shift();
-        delete state.cache[oldest];
-      }
-      await write(state);
+    set(url, text, translation) {
+      // 串行化写操作：避免并发的读-改-写互相覆盖
+      const run = async () => {
+        const hash = await hashText(text);
+        const state = await read();
+        const key = keyOf(url, hash);
+        state.cache[key] = translation;
+        state.order = state.order.filter((k) => k !== key);
+        state.order.push(key);
+        while (state.order.length > quota) {
+          const oldest = state.order.shift();
+          delete state.cache[oldest];
+        }
+        await write(state);
+      };
+      const next = writeChain.then(run, run);
+      writeChain = next.catch(() => {});
+      return next;
     }
   };
 }

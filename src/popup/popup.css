@@ -1,0 +1,8 @@
+body { width: 220px; font: 14px/1.5 system-ui, sans-serif; margin: 0; }
+.popup { padding: 14px; }
+p { margin: 0 0 12px; color: #444; }
+button { display: block; width: 100%; margin-bottom: 8px; padding: 8px; border: none; border-radius: 8px; cursor: pointer; font: inherit; }
+#translateBtn { background: #1a73e8; color: #fff; }
+#restoreBtn { background: #eef2f7; color: #222; }
+button:disabled { opacity: .5; cursor: default; }
+a { display: block; text-align: center; color: #1a73e8; text-decoration: none; }

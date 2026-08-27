@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font: 15px/1.6 system-ui, sans-serif; background: #f7f8fa; color: #222; margin: 0; }
+.wrap { max-width: 520px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+h1 { font-size: 20px; margin: 0 0 20px; }
+label { display: block; margin-bottom: 14px; font-weight: 600; }
+input[type="url"], input[type="password"], input[type="text"], select {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
+  border: 1px solid #d0d5dd; border-radius: 8px; font: inherit;
+}
+label.row { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.actions { display: flex; gap: 10px; margin-top: 18px; }
+button { padding: 8px 18px; border: none; border-radius: 8px; cursor: pointer; font: inherit; }
+#saveBtn { background: #1a73e8; color: #fff; }
+#testBtn { background: #eef2f7; color: #222; }
+#status { margin-top: 14px; color: #188038; }
+#status.error { color: #d93025; }

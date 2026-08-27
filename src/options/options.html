@@ -1,1 +1,35 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>设置</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI 网页翻译 · 设置</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>AI 网页翻译设置</h1>
+  <form id="form" novalidate>
+    <label>API 地址
+      <input type="url" id="baseUrl" data-testid="baseUrl" placeholder="https://api.openai.com/v1">
+    </label>
+    <label>API Key
+      <input type="password" id="apiKey" data-testid="apiKey" autocomplete="off">
+    </label>
+    <label>模型名称
+      <input type="text" id="model" data-testid="model" list="modelPresets" placeholder="gpt-4o-mini">
+      <datalist id="modelPresets"></datalist>
+    </label>
+    <label>目标语言
+      <select id="targetLang" data-testid="targetLang"></select>
+    </label>
+    <label class="row"><input type="checkbox" id="jsonMode" data-testid="jsonMode"> 请求 JSON 模式（部分接口不支持时自动降级）</label>
+    <div class="actions">
+      <button type="button" id="testBtn" data-testid="testBtn">测试连接</button>
+      <button type="submit" id="saveBtn" data-testid="saveBtn">保存</button>
+    </div>
+    <p id="status" data-testid="status" role="status"></p>
+  </form>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["src/content/logic.js"],
+      "resources": ["src/content/logic.js", "src/shared/constants.js"],
       "matches": ["<all_urls>"]
     }
   ]

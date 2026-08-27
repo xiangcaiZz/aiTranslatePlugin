@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
   }
 }
-

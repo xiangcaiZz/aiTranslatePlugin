@@ -94,8 +94,8 @@ export async function translateBatch({ items, pageUrl, targetLang, settings, cac
       const chunk = queue.shift();
       await processChunk(chunk);
       done++;
-      onProgress?.({ done, total });
-    }
+      const chunkResults = chunk.map((it) => results.get(it.id));
+      onProgress?.({ done, total, results: chunkResults });}
   }
 
   await Promise.all(Array.from({ length: Math.min(LIMITS.MAX_CONCURRENCY, chunks.length) }, worker));
@@ -119,4 +119,5 @@ export async function testConnection(settings, { api = apiModule } = {}) {
   };
   return { ok: false, message: messages[r.error.kind] || r.error.message };
 }
+
 

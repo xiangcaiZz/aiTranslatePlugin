@@ -1,1 +1,17 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>翻译</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI 网页翻译</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup">
+  <p id="status" data-testid="popup-status">加载中…</p>
+  <button id="translateBtn" data-testid="translateBtn" disabled>翻译此页</button>
+  <button id="restoreBtn" data-testid="restoreBtn" disabled>还原原文</button>
+  <a id="openOptions" data-testid="openOptions" href="#">打开设置</a>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -92,3 +92,27 @@ test('testConnection 成功与失败消息', async () => {
 });
 
 
+
+
+test('onProgress 逐批返回该批结果', async () => {
+  const api = fakeApi(async ({ texts }) => ({
+    ok: true,
+    content: JSON.stringify(texts.map((t) => `好:${t.slice(0, 2)}`)),
+    error: null
+  }));
+  const progress = [];
+  await translateBatch({
+    items: [
+      { id: 'a', text: '甲'.repeat(1200) },
+      { id: 'b', text: '乙'.repeat(1200) }
+    ],
+    pageUrl: 'u', targetLang: 'zh-CN', settings: okSettings, cache: null, api,
+    onProgress: (p) => progress.push(p)
+  });
+  assert.ok(progress.length >= 2, '应至少上报两批');
+  const flat = progress.flatMap((p) => p.results.map((r) => r.id));
+  assert.deepEqual([...new Set(flat)].sort(), ['a', 'b']);
+  for (const p of progress) {
+    assert.ok(p.results.every((r) => r.ok === true), '每批结果都应标记 ok');
+  }
+});
