@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI 网页翻译",
+  "version": "0.1.0",
+  "description": "手动触发，AI 翻译网页正文，可一键切换原文/译文",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "AI 网页翻译"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/logic.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

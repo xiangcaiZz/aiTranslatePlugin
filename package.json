@@ -1,0 +1,10 @@
+{
+  "name": "ai-web-translator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
+
